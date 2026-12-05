@@ -1305,7 +1305,7 @@ if(GECODE_BUILD_GIST_TARGET)
   gecode_link_component(gist ${gist_deps})
 endif()
 if(GECODE_ENABLE_FLATZINC)
-  set(fzn_deps minimodel driver)
+  set(fzn_deps minimodel driver highs)
   if(GECODE_BUILD_GIST_TARGET)
     list(APPEND fzn_deps gist)
   endif()
@@ -1557,6 +1557,17 @@ set(prefix ${CMAKE_INSTALL_PREFIX})
 set(datarootdir \${prefix}/share)
 set(datadir \${datarootdir})
 if(GECODE_ENABLE_FLATZINC)
+  include(FetchContent)
+
+  FetchContent_Declare(
+    highs
+    GIT_REPOSITORY https://github.com/ERGO-Code/HiGHS.git
+    GIT_TAG v1.16.0
+    GIT_SHALLOW TRUE
+  )
+
+  FetchContent_MakeAvailable(highs)
+
   set(_gecode_install_bindir "${CMAKE_INSTALL_FULL_BINDIR}")
   set(_gecode_install_datadir "${CMAKE_INSTALL_FULL_DATADIR}")
   set(_gecode_install_solverdir "${CMAKE_INSTALL_FULL_DATADIR}/minizinc/solvers")

@@ -19,6 +19,8 @@
 
 #include <gecode/flatzinc/incumbent.hh>
 
+#include "Highs.h"
+
 namespace Gecode { namespace FlatZinc {
 
 SearchController::SearchController(FlatZinc::FlatZincSpace* flatZincSpace, std::ostream& out, const Printer& printer, const FlatZincOptionsStruct& flatZincOptions, Support::Timer& timerTotal)
