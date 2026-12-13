@@ -9,6 +9,7 @@
 #include <gecode/search.hh>
 #include <gecode/flatzinc/portfolio.hh>
 #include <gecode/flatzinc/searchengine.hh>
+#include <gecode/flatzinc/assets/highs-asset.hh>
 
 #include <array>
 #include <vector>

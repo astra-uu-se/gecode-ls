@@ -232,6 +232,7 @@ set(GECODE_GIST_SOURCES
 )
 
 set(GECODE_FLATZINC_SOURCES
+  gecode/flatzinc/assets/highs-asset.cpp
   gecode/flatzinc/blackbox-backend.cpp
   gecode/flatzinc/blackbox-process-none.cpp
   gecode/flatzinc/blackbox-process-posix.cpp
